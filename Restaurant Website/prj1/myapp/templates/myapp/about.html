@@ -1,0 +1,158 @@
+# ABOUT.HTML
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.about-hero{
+    background:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400');
+    background-size:cover;
+    background-position:center;
+    height:60vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.about-overlay{
+    background:rgba(0,0,0,0.6);
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:white;
+}
+
+.luxury-card{
+    border:none;
+    transition:0.5s;
+}
+
+.luxury-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+</style>
+
+<div class="about-hero">
+
+    <div class="about-overlay text-center">
+
+        <h1 class="display-2 fw-bold">
+            About Royal Bites
+        </h1>
+
+        <p class="fs-4 mt-3">
+            Experience Luxury Dining & Premium Hospitality
+        </p>
+
+    </div>
+
+</div>
+
+<div class="container py-5">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200"
+                 class="img-fluid rounded-4 shadow-lg">
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h1 class="fw-bold display-5 mb-4">
+                Welcome To Royal Bites
+            </h1>
+
+            <p class="fs-5 text-muted lh-lg">
+                Royal Bites is a luxury restaurant offering premium dining,
+                delicious cuisines, elegant interiors, and unforgettable experiences.
+                We combine world-class hospitality with fresh ingredients and
+                professional chefs.
+            </p>
+
+            <button class="btn btn-warning btn-lg px-5 mt-4 rounded-pill">
+                Explore Menu
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold display-5">
+            Why Choose Us
+        </h1>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card luxury-card shadow-lg rounded-4 p-5 text-center h-100">
+
+                <h3 class="fw-bold mb-3">
+                    Premium Food
+                </h3>
+
+                <p class="text-muted">
+                    Delicious dishes prepared by expert chefs.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card luxury-card shadow-lg rounded-4 p-5 text-center h-100">
+
+                <h3 class="fw-bold mb-3">
+                    Luxury Ambience
+                </h3>
+
+                <p class="text-muted">
+                    Elegant interiors with world-class hospitality.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card luxury-card shadow-lg rounded-4 p-5 text-center h-100">
+
+                <h3 class="fw-bold mb-3">
+                    Fast Service
+                </h3>
+
+                <p class="text-muted">
+                    Professional and quick customer service.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

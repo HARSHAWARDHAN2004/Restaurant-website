@@ -1,0 +1,77 @@
+{% extends 'admin_base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card bg-dark text-light border border-info shadow-lg mx-auto"
+         style="max-width:520px; border-radius:16px;">
+
+        <!-- HEADER -->
+        <div class="card-header bg-transparent border-info text-info text-center fw-bold">
+            🛠 SYSTEM :: EDIT PRODUCT MODULE
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- PRODUCT NAME -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Product Name</label>
+                    <input type="text"
+                           name="name"
+                           value="{{ Inv.name }}"
+                           class="form-control bg-black text-light border-info"
+                           required>
+                </div>
+
+                <!-- IMAGE PREVIEW -->
+                {% if Inv.image %}
+                <div class="mb-3 text-center">
+                    <img src="{{ Inv.image.url }}"
+                         style="width:100%;height:200px;object-fit:cover;border-radius:12px;border:2px solid #0dcaf0;">
+                </div>
+                {% endif %}
+
+                <!-- NEW IMAGE -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Change Image</label>
+                    <input type="file"
+                           name="image"
+                           class="form-control bg-black text-light border-info">
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Description</label>
+                    <textarea name="description"
+                              rows="3"
+                              class="form-control bg-black text-light border-info">{{ Inv.description }}</textarea>
+                </div>
+
+                <!-- PRICE -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Price</label>
+                    <input type="number"
+                           name="price"
+                           value="{{ Inv.price }}"
+                           class="form-control bg-black text-light border-info"
+                           required>
+                </div>
+
+                <!-- BUTTON -->
+                <button class="btn btn-info w-100 fw-bold">
+                    ▶ UPDATE 
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

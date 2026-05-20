@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background:#0f0f0f;
+    }
+
+    /* BACKGROUND */
+
+    .luxury-login-section{
+        min-height:90vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:
+        linear-gradient(rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)),
+        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1470&auto=format&fit=crop');
+        background-size:cover;
+        background-position:center;
+        padding:40px 15px;
+    }
+
+    /* GLASS CARD */
+
+    .luxury-card{
+        width:100%;
+        max-width:480px;
+        background:rgba(255,255,255,0.08);
+        border:1px solid rgba(255,255,255,0.15);
+        backdrop-filter:blur(14px);
+        border-radius:25px;
+        padding:45px;
+        box-shadow:0 10px 40px rgba(0,0,0,0.5);
+        animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+
+        from{
+            opacity:0;
+            transform:translateY(40px);
+        }
+
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+    }
+
+    /* TITLE */
+
+    .luxury-title{
+        color:#ffc107;
+        font-size:42px;
+        font-weight:700;
+        text-align:center;
+        margin-bottom:10px;
+        letter-spacing:1px;
+    }
+
+    .luxury-subtitle{
+        text-align:center;
+        color:#ddd;
+        margin-bottom:35px;
+        font-size:15px;
+    }
+
+    /* LABELS */
+
+    .form-label{
+        color:white;
+        font-weight:500;
+        margin-bottom:8px;
+    }
+
+    /* INPUTS */
+
+    .luxury-input{
+        background:rgba(255,255,255,0.08);
+        border:1px solid rgba(255,255,255,0.15);
+        color:white;
+        border-radius:12px;
+        padding:14px;
+        transition:0.4s;
+    }
+
+    .luxury-input:focus{
+        background:rgba(255,255,255,0.12);
+        border-color:#ffc107;
+        box-shadow:none;
+        color:white;
+    }
+
+    .luxury-input::placeholder{
+        color:#bbb;
+    }
+
+    /* CHECKBOX */
+
+    .form-check-label{
+        color:#ddd;
+    }
+
+    /* LINKS */
+
+    .forgot-link{
+        color:#ffc107;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    .forgot-link:hover{
+        color:white;
+    }
+
+    /* BUTTON */
+
+    .luxury-btn{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:50px;
+        background:#ffc107;
+        color:black;
+        font-weight:700;
+        font-size:17px;
+        transition:0.4s;
+        margin-top:10px;
+    }
+
+    .luxury-btn:hover{
+        background:white;
+        transform:translateY(-3px);
+        box-shadow:0 8px 20px rgba(255,193,7,0.3);
+    }
+
+    /* SIGNUP */
+
+    .signup-text{
+        color:#ddd;
+        text-align:center;
+        margin-top:30px;
+    }
+
+    .signup-link{
+        color:#ffc107;
+        font-weight:600;
+        text-decoration:none;
+    }
+
+    .signup-link:hover{
+        color:white;
+    }
+
+    /* ALERT */
+
+    .alert{
+        border-radius:12px;
+    }
+
+</style>
+
+<div class="luxury-login-section">
+
+    <div class="luxury-card">
+
+        <!-- TITLE -->
+
+        <h1 class="luxury-title">
+            Royal Login
+        </h1>
+
+        <p class="luxury-subtitle">
+            Experience luxury dining with Royal Bites
+        </p>
+
+        <!-- ERROR -->
+
+        {% if error %}
+
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+        <!-- FORM -->
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <!-- USERNAME -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Username
+                </label>
+
+                <input type="text"
+                       name="username"
+                       class="form-control luxury-input"
+                       placeholder="Enter your username"
+                       required>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input type="password"
+                       name="password"
+                       class="form-control luxury-input"
+                       placeholder="Enter your password"
+                       required>
+
+            </div>
+
+            <!-- OPTIONS -->
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="remember">
+
+                    <label class="form-check-label"
+                           for="remember">
+
+                        Remember Me
+
+                    </label>
+
+                </div>
+
+                <a href="#"
+                   class="forgot-link">
+
+                    Forgot Password?
+
+                </a>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button type="submit"
+                    class="luxury-btn">
+
+                Login Now
+
+            </button>
+
+        </form>
+
+        <!-- SIGNUP -->
+
+        <div class="signup-text">
+
+            Don't have an account?
+
+            <a href="{% url 'signup' %}"
+               class="signup-link">
+
+                Create Account
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

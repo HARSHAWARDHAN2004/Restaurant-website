@@ -1,0 +1,625 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CUSTOM CSS -->
+<style>
+
+    *{
+        font-family:'Poppins', sans-serif;
+    }
+
+    body{
+        background:#f8f9fa;
+        overflow-x:hidden;
+    }
+
+    /* HERO SECTION */
+
+    .carousel-item{
+        position:relative;
+    }
+
+    .carousel-item img{
+        height:100vh;
+        object-fit:cover;
+        filter:brightness(60%);
+    }
+
+    .carousel-caption{
+        bottom:25%;
+        animation:fadeInUp 1.2s ease;
+    }
+
+    @keyframes fadeInUp{
+        from{
+            opacity:0;
+            transform:translateY(40px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+
+    .hero-btn{
+        border-radius:50px;
+        transition:0.4s;
+    }
+
+    .hero-btn:hover{
+        transform:translateY(-5px);
+        box-shadow:0 10px 25px rgba(255,193,7,0.5);
+    }
+
+    /* RESERVATION CARD */
+
+    .reservation-card{
+        margin-top:-70px;
+        z-index:10;
+        position:relative;
+        backdrop-filter:blur(10px);
+        border:none;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+        position:relative;
+        display:inline-block;
+        font-weight:700;
+    }
+
+    .section-title::after{
+        content:'';
+        width:70px;
+        height:4px;
+        background:#ffc107;
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%);
+        bottom:-12px;
+        border-radius:10px;
+    }
+
+    /* CARD ANIMATION */
+
+    .food-card,
+    .service-card,
+    .menu-card{
+        transition:0.5s;
+        border:none;
+        overflow:hidden;
+    }
+
+    .food-card:hover,
+    .service-card:hover,
+    .menu-card:hover{
+        transform:translateY(-10px);
+        box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .food-card img,
+    .menu-card img{
+        transition:0.5s;
+    }
+
+    .food-card:hover img,
+    .menu-card:hover img{
+        transform:scale(1.08);
+    }
+
+    .price{
+        color:#ffc107;
+        font-weight:700;
+    }
+
+    /* ABOUT IMAGE */
+
+    .about-img{
+        animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+        0%{
+            transform:translateY(0px);
+        }
+        50%{
+            transform:translateY(-12px);
+        }
+        100%{
+            transform:translateY(0px);
+        }
+    }
+
+    /* MENU SECTION */
+
+    .menu-section{
+        background:white;
+        border-radius:25px;
+        padding:50px 30px;
+    }
+
+    /* FOOTER */
+
+    .footer{
+    background:#111;
+    color:white;
+    width:100%;
+    margin:0;
+    padding:0;
+}
+
+.footer .container-fluid{
+    width:100%;
+    max-width:100%;
+}
+
+</style>
+
+<!-- HERO SECTION -->
+<div class="container-fluid p-0">
+
+    <div id="restaurantCarousel"
+         class="carousel slide carousel-fade"
+         data-bs-ride="carousel">
+
+        <!-- INDICATORS -->
+        <div class="carousel-indicators">
+
+            <button type="button"
+                    data-bs-target="#restaurantCarousel"
+                    data-bs-slide-to="0"
+                    class="active">
+            </button>
+
+            <button type="button"
+                    data-bs-target="#restaurantCarousel"
+                    data-bs-slide-to="1">
+            </button>
+
+            <button type="button"
+                    data-bs-target="#restaurantCarousel"
+                    data-bs-slide-to="2">
+            </button>
+
+        </div>
+
+        <!-- SLIDES -->
+        <div class="carousel-inner">
+
+            <!-- SLIDE 1 -->
+            <div class="carousel-item active">
+
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400"
+                     class="d-block w-100"
+                     alt="Restaurant">
+
+                <div class="carousel-caption">
+
+                    <h1 class="display-2 fw-bold">
+                        Delicious Food Experience
+                    </h1>
+
+                    <p class="fs-4 mt-3">
+                        Taste the best dishes prepared by expert chefs
+                    </p>
+
+                    <button class="btn btn-warning btn-lg px-5 py-3 mt-3 hero-btn"  href="/home/">
+                        Order Now
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="carousel-item">
+
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1400"
+                     class="d-block w-100"
+                     alt="Dining">
+
+                <div class="carousel-caption">
+
+                    <h1 class="display-2 fw-bold">
+                        Fine Dining
+                    </h1>
+
+                    <p class="fs-4 mt-3">
+                        Enjoy luxury dining with family and friends
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="carousel-item">
+
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400"
+                     class="d-block w-100"
+                     alt="Food">
+
+                <div class="carousel-caption">
+
+                    <h1 class="display-2 fw-bold">
+                        Fresh & Tasty Meals
+                    </h1>
+
+                    <p class="fs-4 mt-3">
+                        Experience unforgettable flavors every day
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTROLS -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#restaurantCarousel"
+                data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"></span>
+
+        </button>
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#restaurantCarousel"
+                data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"></span>
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- RESERVATION -->
+<!-- PREMIUM OFFER SECTION -->
+<div class="container">
+
+    <div class="card reservation-card shadow-lg rounded-4 overflow-hidden border-0">
+
+        <div class="row g-0 align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-7 p-5">
+
+                <span class="badge bg-warning text-dark px-4 py-2 mb-3 fs-6">
+                    Special Offer
+                </span>
+
+                <h1 class="fw-bold display-5">
+                    Get 30% OFF On Your First Order
+                </h1>
+
+                <p class="text-muted fs-5 mt-3 lh-lg">
+
+                    Enjoy premium dishes, luxury dining experience,
+                    fresh ingredients, and exclusive chef specials
+                    at discounted prices today.
+
+                </p>
+
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+
+                    <a href="/home/"
+                       class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold">
+
+                        Order Food
+
+                    </a>
+
+                    <a href="/home/"
+                       class="btn btn-outline-dark btn-lg px-5 py-3 rounded-pill fw-bold">
+
+                        Explore Menu
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div class="col-lg-5">
+
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200"
+                     class="img-fluid h-100 w-100"
+                     style="object-fit:cover; min-height:420px;"
+                     alt="Food Offer">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ABOUT SECTION -->
+<div class="container py-5">
+
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200"
+                 class="img-fluid rounded-4 shadow-lg about-img"
+                 alt="Restaurant">
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <h1 class="display-5 fw-bold mb-4">
+                Welcome {{ user.username }}
+            </h1>
+
+            <p class="fs-5 text-muted lh-lg">
+
+                Enjoy delicious food, premium dining,
+                fresh ingredients, beautiful interiors,
+                and world-class restaurant service.
+
+            </p>
+
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+
+                <button class="btn btn-warning btn-lg px-4">
+                    Explore Menu
+                </button>
+
+                
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SERVICES -->
+<div class="container py-5 text-center">
+
+    <h1 class="section-title display-5 mb-5">
+        Our Services
+    </h1>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card service-card shadow-lg rounded-4 p-5 h-100">
+
+                <h3 class="fw-bold mb-3">
+                    Delicious Food
+                </h3>
+
+                <p class="text-muted">
+                    Freshly prepared meals with premium ingredients.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card service-card shadow-lg rounded-4 p-5 h-100">
+
+                <h3 class="fw-bold mb-3">
+                    Fine Dining
+                </h3>
+
+                <p class="text-muted">
+                    Elegant dining experience with luxury interiors.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card service-card shadow-lg rounded-4 p-5 h-100">
+
+                <h3 class="fw-bold mb-3">
+                    Fast Delivery
+                </h3>
+
+                <p class="text-muted">
+                    Quick and reliable food delivery service.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MENU SECTION -->
+<div class="container py-5">
+
+    <div class="menu-section shadow-lg">
+
+        <div class="text-center mb-5">
+
+            <h1 class="section-title display-5">
+                Our Menu
+            </h1>
+
+            <p class="text-muted mt-4">
+                Taste our most popular dishes
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- MENU CARD 1 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card menu-card shadow rounded-4 h-100">
+
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;">
+
+                    <div class="card-body text-center p-4">
+
+                        <h4 class="fw-bold">
+                            Italian Pizza
+                        </h4>
+
+                        <p class="text-muted">
+                            Cheese loaded pizza
+                        </p>
+
+                        <h5 class="price">
+                            ₹499
+                        </h5>
+
+                        <a  href="/home/"
+                           class="btn btn-warning w-100 mt-3">
+
+                            See Menu
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MENU CARD 2 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card menu-card shadow rounded-4 h-100">
+
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;">
+
+                    <div class="card-body text-center p-4">
+
+                        <h4 class="fw-bold">
+                            Cheese Burger
+                        </h4>
+
+                        <p class="text-muted">
+                            Crispy burger with fries
+                        </p>
+
+                        <h5 class="price">
+                            ₹299
+                        </h5>
+
+                        <a  href="/home/"
+                           class="btn btn-warning w-100 mt-3">
+
+                            See Menu
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MENU CARD 3 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card menu-card shadow rounded-4 h-100">
+
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;">
+
+                    <div class="card-body text-center p-4">
+
+                        <h4 class="fw-bold">
+                            Creamy Pasta
+                        </h4>
+
+                        <p class="text-muted">
+                            Rich creamy Italian pasta
+                        </p>
+
+                        <h5 class="price">
+                            ₹399
+                        </h5>
+
+                        <a  href="/home/"
+                           class="btn btn-warning w-100 mt-3">
+
+                            See Menu
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MENU CARD 4 -->
+            <div class="col-lg-3 col-md-6">
+
+                <div class="card menu-card shadow rounded-4 h-100">
+
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;">
+
+                    <div class="card-body text-center p-4">
+
+                        <h4 class="fw-bold">
+                            Chicken Steak
+                        </h4>
+
+                        <p class="text-muted">
+                            Juicy grilled chicken steak
+                        </p>
+
+                        <h5 class="price">
+                            ₹699
+                        </h5>
+
+                        <a  href="/home/"
+                           class="btn btn-warning w-100 mt-3">
+
+                            See Menu
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}

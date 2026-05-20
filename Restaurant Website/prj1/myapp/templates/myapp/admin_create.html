@@ -1,0 +1,70 @@
+{% extends 'admin_base.html' %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="card bg-dark text-light border border-info shadow-lg mx-auto"
+         style="max-width:520px; border-radius:16px;">
+
+        <!-- HEADER -->
+        <div class="card-header bg-transparent border-info text-info text-center fw-bold">
+            🟢 SYSTEM ACCESS :: ADD PRODUCT
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- PRODUCT NAME -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Product Name</label>
+                    <input type="text"
+                           name="name"
+                           class="form-control bg-black text-light border-info"
+                           placeholder="Enter product name"
+                           required>
+                </div>
+
+                <!-- IMAGE -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Upload Image</label>
+                    <input type="file"
+                           name="image"
+                           class="form-control bg-black text-light border-info">
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Description</label>
+                    <textarea name="description"
+                              class="form-control bg-black text-light border-info"
+                              rows="3"
+                              placeholder="Enter description"></textarea>
+                </div>
+
+                <!-- PRICE -->
+                <div class="mb-3">
+                    <label class="form-label text-info">Price</label>
+                    <input type="number"
+                           name="price"
+                           class="form-control bg-black text-light border-info"
+                           placeholder="Enter price"
+                           required>
+                </div>
+
+                <!-- BUTTON -->
+                <button class="btn btn-info w-100 fw-bold">
+                    ▶ SAVE
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

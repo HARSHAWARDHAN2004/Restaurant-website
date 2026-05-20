@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#080808;
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+}
+
+/* SECTION */
+.products-section{
+    min-height:100vh;
+    padding:100px 50px;
+    background:
+    linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.92)),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* HEADER */
+.section-header{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-header h1{
+    color:#ffc107;
+    font-size:60px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:15px;
+    text-transform:uppercase;
+}
+
+.section-header p{
+    color:#ddd;
+    max-width:750px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* GRID */
+.products-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:35px;
+}
+
+/* CARD */
+.product-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    backdrop-filter:blur(12px);
+    transition:0.4s;
+    box-shadow:0 15px 40px rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(255,193,7,0.4);
+}
+
+/* IMAGE */
+.product-image{
+    position:relative;
+}
+
+.product-image img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.product-card:hover img{
+    transform:scale(1.08);
+}
+
+.image-overlay{
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1));
+}
+
+/* BADGES */
+.discount-badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#ffc107;
+    color:black;
+    padding:6px 12px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:12px;
+    z-index:2;
+}
+
+.favorite-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;
+    color:white;
+    backdrop-filter:blur(8px);
+    transition:0.3s;
+    z-index:2;
+}
+
+.favorite-btn:hover{
+    background:#ffc107;
+    color:black;
+}
+
+/* BODY */
+.product-body{
+    padding:25px;
+}
+
+.product-category{
+    color:#ffc107;
+    text-transform:uppercase;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+.product-body h3{
+    color:white;
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.product-body p{
+    color:#ccc;
+    font-size:14px;
+    margin-bottom:18px;
+    line-height:1.6;
+}
+
+/* PRICE */
+.price-section{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.old-price{
+    color:#888;
+    text-decoration:line-through;
+}
+
+.new-price{
+    color:#28a745;
+    font-size:24px;
+    font-weight:800;
+}
+
+/* BUTTON */
+.view-btn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    padding:12px;
+    background:#ffc107;
+    color:black;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.view-btn:hover{
+    background:white;
+}
+
+/* PAGINATION */
+.pagination-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-top:60px;
+    flex-wrap:wrap;
+}
+
+.page-btn{
+    padding:10px 14px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.page-btn:hover{
+    background:#ffc107;
+    color:black;
+}
+
+.page-btn.active{
+    background:#ffc107;
+    color:black;
+    font-weight:700;
+}
+
+</style>
+
+<section class="products-section">
+
+    <!-- HEADER -->
+    <div class="section-header">
+        <h1>Royal Luxury Menu</h1>
+        <p>Experience premium dining crafted by master chefs. Discover luxurious dishes and unforgettable flavors.</p>
+    </div>
+
+    <!-- GRID -->
+    <div class="products-container">
+
+        {% for product in page_obj %}
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <div class="discount-badge">25% OFF</div>
+
+                <div class="favorite-btn">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
+
+                <a href="{% url 'product_detail' product.id %}">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    <div class="image-overlay"></div>
+                </a>
+
+            </div>
+
+            <div class="product-body">
+
+                <div class="product-category">Luxury Special</div>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description|truncatechars:90 }}</p>
+
+                <div class="price-section">
+                    <span class="old-price">₹{{ product.price|add:"500" }}</span>
+                    <span class="new-price">₹{{ product.price }}</span>
+                </div>
+
+                <a href="{% url 'product_detail' product.id %}" class="view-btn">
+                    <i class="bi bi-eye-fill"></i> View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination-wrapper">
+
+        {% if page_obj.has_previous %}
+            <a class="page-btn" href="?page={{ page_obj.previous_page_number }}">⬅ Prev</a>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if page_obj.number == num %}
+                <span class="page-btn active">{{ num }}</span>
+            {% else %}
+                <a class="page-btn" href="?page={{ num }}">{{ num }}</a>
+            {% endif %}
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <a class="page-btn" href="?page={{ page_obj.next_page_number }}">Next ➡</a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

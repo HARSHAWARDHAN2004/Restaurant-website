@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(to bottom right,#0f172a,#111827);
+    font-family:'Poppins',sans-serif;
+}
+
+.checkout-container{
+    width:92%;
+    max-width:1400px;
+    margin:60px auto;
+}
+
+.checkout-title{
+    text-align:center;
+    font-size:54px;
+    font-weight:800;
+    color:white;
+    margin-bottom:50px;
+}
+
+.checkout-title span{
+    color:#d4af37;
+}
+
+/* GRID */
+
+.checkout-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:35px;
+}
+
+/* LEFT FORM */
+
+.checkout-form{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:40px;
+    backdrop-filter:blur(18px);
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    font-size:28px;
+    font-weight:700;
+    color:#d4af37;
+    margin-bottom:30px;
+}
+
+/* INPUTS */
+
+.input-group{
+    margin-bottom:25px;
+}
+
+.input-group label{
+    display:block;
+    color:white;
+    margin-bottom:10px;
+    font-size:15px;
+    font-weight:500;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:16px 18px;
+    border:none;
+    outline:none;
+    border-radius:16px;
+    background:rgba(255,255,255,0.10);
+    color:white;
+    font-size:15px;
+}
+
+.input-group textarea{
+    height:120px;
+    resize:none;
+}
+
+/* RIGHT SUMMARY */
+
+.order-summary{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:35px;
+    backdrop-filter:blur(18px);
+}
+
+.summary-title{
+    font-size:28px;
+    color:#d4af37;
+    margin-bottom:25px;
+    font-weight:700;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+    color:white;
+    font-size:16px;
+}
+
+.summary-total{
+    border-top:1px solid rgba(255,255,255,0.1);
+    margin-top:20px;
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    font-size:24px;
+    font-weight:800;
+    color:#d4af37;
+}
+
+/* BUTTON */
+
+.place-order-btn{
+    width:100%;
+    margin-top:30px;
+    border:none;
+    padding:18px;
+    border-radius:18px;
+    background:linear-gradient(to right,#d4af37,#fbbf24);
+    color:black;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.place-order-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* MOBILE */
+
+@media(max-width:992px){
+
+    .checkout-grid{
+        grid-template-columns:1fr;
+    }
+
+    .checkout-title{
+        font-size:40px;
+    }
+
+}
+
+</style>
+
+<div class="checkout-container">
+
+    <h1 class="checkout-title">
+        Luxury <span>Checkout</span>
+    </h1>
+
+    <div class="checkout-grid">
+
+        <!-- LEFT SIDE -->
+
+        <div class="checkout-form">
+
+            <h2 class="section-title">
+                Billing Details
+            </h2>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" value="{{ user.username }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" value="{{ user.email }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="text" name="phone" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Delivery Address</label>
+                    <textarea name="address" required></textarea>
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    🚀 Place Order
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="order-summary">
+
+            <h2 class="summary-title">
+                Order Summary
+            </h2>
+
+            {% for item in cart_items %}
+
+            <div class="summary-item">
+
+                <span>
+                    {{ item.product.name }} × {{ item.quantity }}
+                </span>
+
+                <span>
+                    ₹{{ item.total }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <span>₹{{ total }}</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

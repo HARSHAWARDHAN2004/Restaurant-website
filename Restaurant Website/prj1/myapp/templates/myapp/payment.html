@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Payment</title>
+
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+
+</head>
+
+<body>
+
+<h1>Redirecting To Payment...</h1>
+
+<script>
+
+const cashfree = Cashfree({
+    mode: "sandbox"
+});
+
+cashfree.checkout({
+
+    paymentSessionId: "{{ payment_session_id }}",
+
+    redirectTarget: "_self"
+
+});
+
+</script>
+
+</body>
+</html>

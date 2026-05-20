@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luxury Restaurant</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICON -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#f8fafc;
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+        .luxury-navbar{
+            background:rgba(10,10,10,0.92);
+            backdrop-filter:blur(14px);
+            padding:16px 0;
+            position:sticky;
+            top:0;
+            z-index:999;
+            box-shadow:0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        /* LOGO */
+        .navbar-brand{
+            font-size:34px;
+            font-weight:800;
+            color:#d4af37 !important;
+        }
+
+        .navbar-brand span{
+            color:white;
+            font-weight:300;
+        }
+
+        /* NAV LINKS */
+        .navbar-nav .nav-link{
+            color:white !important;
+            margin:0 12px;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .navbar-nav .nav-link:hover{
+            color:#d4af37 !important;
+        }
+
+        /* CART */
+        .cart-link{
+            position:relative;
+            font-size:22px;
+            color:white !important;
+        }
+
+        .cart-count{
+            position:absolute;
+            top:-8px;
+            right:-10px;
+            background:#d4af37;
+            color:black;
+            width:20px;
+            height:20px;
+            border-radius:50%;
+            font-size:12px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+        }
+
+        /* BUTTONS */
+        .nav-btn{
+            border-radius:50px;
+            padding:8px 18px;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        .login-btn{
+            border:2px solid #d4af37;
+            color:#d4af37;
+        }
+
+        .signup-btn{
+            background:#d4af37;
+            color:black;
+            border:none;
+        }
+
+        .logout-btn{
+            border:2px solid #dc3545;
+            color:#dc3545;
+        }
+
+        /* ADMIN ICON RIGHT CORNER */
+        .admin-icon{
+            width:42px;
+            height:42px;
+            border-radius:50%;
+            background:linear-gradient(135deg,#d4af37,#fbbf24);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:800;
+            color:black;
+            text-decoration:none;
+            transition:0.3s;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .admin-icon:hover{
+            transform:scale(1.1);
+        }
+
+        /* MAIN */
+        .main-content{
+            min-height:80vh;
+            padding-top:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg luxury-navbar navbar-dark">
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand" href="{% url 'dashboard' %}">
+            Royal <span>Bites</span>
+        </a>
+
+        <!-- TOGGLE -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+
+            <!-- MENU -->
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'services' %}">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+
+            </ul>
+
+            <!-- RIGHT SIDE -->
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- CART -->
+                <a href="{% url 'cart' %}" class="cart-link">
+                    <i class="bi bi-cart3"></i>
+                    <span class="cart-count">{{ cart_count }}</span>
+                </a>
+
+                <!-- AUTH -->
+                <a href="{% url 'loginfrom' %}" class="btn nav-btn login-btn">Login</a>
+                <a href="{% url 'signup' %}" class="btn nav-btn signup-btn">Sign Up</a>
+                <a href="{% url 'logout_view' %}" class="btn nav-btn logout-btn">Logout</a>
+
+                <!-- ADMIN ICON (PROFESSIONAL) -->
+                <a href="/admin-login/" class="admin-icon" title="Admin Panel">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <div class="container py-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+</div>
+
+<!-- FOOTER -->
+{% include "footer.html" %}
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
